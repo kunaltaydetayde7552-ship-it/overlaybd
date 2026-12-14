@@ -16,6 +16,18 @@ add_test(
     COMMAND ${EXECUTABLE_OUTPUT_PATH}/image_service_test
 )
 
+add_executable(bk_download_test bk_download_test.cpp)
+target_include_directories(bk_download_test PUBLIC
+    ${PHOTON_INCLUDE_DIR}
+    ${RAPIDJSON_INCLUDE_DIRS}
+)
+target_link_libraries(bk_download_test gtest gtest_main gflags pthread photon_static overlaybd_lib overlaybd_image_lib)
+
+add_test(
+    NAME bk_download_test
+    COMMAND ${EXECUTABLE_OUTPUT_PATH}/bk_download_test
+)
+
 
 add_executable(simple_credsrv_test simple_credsrv_test.cpp)
 add_test(
